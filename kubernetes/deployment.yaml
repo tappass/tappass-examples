@@ -14,10 +14,24 @@ spec:
       labels:
         app: governed-agent
     spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         # Your agent
         - name: agent
-          image: your-agent:latest
+          image: your-agent:1.0.0
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 8000
           env:
@@ -28,10 +42,19 @@ spec:
                 secretKeyRef:
                   name: tappass-keys
                   key: agent-key
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
 
         # TapPass sidecar
         - name: tappass
-          image: tappass/tappass:latest  # or build from source
+          image: tappass/tappass:0.10.104  # or build from source
+          imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
           ports:
             - containerPort: 9620
           env:
@@ -58,3 +81,9 @@ spec:
             limits:
               cpu: 500m
               memory: 256Mi
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir: {}
