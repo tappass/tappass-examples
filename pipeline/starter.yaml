@@ -2,7 +2,7 @@
 # Minimal governance for development and internal tools.
 # Low latency. Catches the obvious stuff.
 #
-# Import: tappass pipelines import starter.yaml
+# Reference profile: starter.yaml
 
 preset: starter
 

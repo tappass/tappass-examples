@@ -1,41 +1,26 @@
-# Pipeline Configuration
+# Pipeline Configuration & Starter Templates
 
-TapPass governance pipelines are configured via YAML. Each pipeline defines which steps run and how they behave.
+TapPass governs agents through curated **Templates** (multi-rule starter sets) and individual rules. The YAML files in this folder show illustrative `starter`, `standard`, and `regulated` governance profiles.
 
-## Presets
+## Built-in Templates (recommended)
 
-TapPass ships with three presets:
-
-| Preset | Use case |
-|--------|----------|
-| `starter` | Development, internal tools |
-| `standard` | Production workloads |
-| `regulated` | Financial services, healthcare, government |
+Browse TapPass's curated starter Templates and preview verdicts locally before enforcing them on live traffic:
 
 ```bash
-# Apply a preset
-tappass init --preset regulated
+# List built-in starter Templates (works offline)
+tappass template list
+
+# Inspect a Template's rules
+tappass template get owasp-agentic-baseline
+
+# Test a prompt or tool call offline against a Template
+tappass try --local --template owasp-agentic-baseline "Verify refund for Jan Peeters, IBAN BE68 5390 0754 7034"
 ```
 
-## Custom pipeline
+Once connected to a workspace (`tappass login`), apply a curated Template in Watching mode from the console (**Rules → Templates**) or CLI (`tappass rule blueprint apply`). See [Policies & Templates](https://docs.tappass.ai/policies/templates/) for the full catalog.
 
-Create a `tappass-pipeline.yaml` and import it:
+## Reference YAML profiles
 
-```bash
-tappass pipelines import tappass-pipeline.yaml
-```
-
-## Auto-generate from code scan
-
-TapPass can scan your codebase and generate a recommended pipeline:
-
-```bash
-tappass assess --output pipeline
-# generates tappass-pipeline.yaml based on what it finds
-```
-
-## Files
-
-- `starter.yaml` - Minimal governance for development
-- `standard.yaml` - Production-ready governance
-- `regulated.yaml` - Full compliance (EU AI Act, GDPR, NIS2)
+- `starter.yaml` — Minimal governance profile for development
+- `standard.yaml` — Production-ready governance profile
+- `regulated.yaml` — Strict compliance profile (EU AI Act, GDPR, NIS2)

@@ -5,8 +5,8 @@ Type-safe structured output agent with TapPass governance on every LLM call.
 ## Setup
 
 ```bash
-pip install "tappass>=0.7.0,<0.8" pydantic-ai
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13" pydantic-ai
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run

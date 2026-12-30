@@ -5,8 +5,8 @@ The simplest integration. Change `base_url` and every OpenAI call runs through T
 ## Setup
 
 ```bash
-pip install openai "tappass>=0.7.0,<0.8"
-tappass quickstart
+pip install openai "tappass>=0.12.0,<0.13"
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run
@@ -27,4 +27,4 @@ Every call goes through the TapPass pipeline:
 - Cost tracking
 - Full audit trail
 
-Check the audit trail: `tappass logs`
+Check the audit trail: `tappass audit tail`

@@ -78,4 +78,4 @@ print("\n" + "=" * 60)
 print("Result:")
 print(result)
 
-# Check what happened: tappass logs
+# Check what happened: tappass audit tail

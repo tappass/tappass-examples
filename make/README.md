@@ -11,8 +11,8 @@ Make's OpenAI modules let you set a custom API URL. Point them at TapPass and al
 ### 1. Start TapPass
 
 ```bash
-pip install "tappass>=0.7.0,<0.8"
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13"
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 TapPass must be reachable from the internet for Make (cloud-hosted). Options:
@@ -59,6 +59,6 @@ Every call from Make goes through the TapPass pipeline:
 ## Monitoring
 
 ```bash
-tappass logs          # see all calls from Make
+tappass audit tail          # see all calls from Make
 open http://localhost:9620/app  # dashboard
 ```
