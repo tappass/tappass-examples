@@ -2,7 +2,7 @@
 # Full compliance pipeline for financial services, healthcare, government.
 # EU AI Act, GDPR, NIS2, DORA ready.
 #
-# Import: tappass pipelines import regulated.yaml
+# Reference profile: regulated.yaml
 
 preset: regulated
 

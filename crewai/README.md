@@ -5,8 +5,8 @@ TapPass governs all LLM calls and tool executions across an entire CrewAI crew. 
 ## Setup
 
 ```bash
-pip install "tappass>=0.7.0,<0.8" crewai crewai-tools
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13" crewai crewai-tools
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run

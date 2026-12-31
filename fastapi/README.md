@@ -5,8 +5,8 @@ A production-ready FastAPI service where every LLM call goes through TapPass gov
 ## Setup
 
 ```bash
-pip install "tappass>=0.7.0,<0.8" fastapi uvicorn
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13" fastapi uvicorn
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run

@@ -11,8 +11,8 @@ n8n's AI nodes (OpenAI Chat, AI Agent, AI Chain) use the OpenAI API under the ho
 ### 1. Start TapPass
 
 ```bash
-pip install "tappass>=0.7.0,<0.8"
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13"
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 Note your TapPass URL (`http://localhost:9620`) and API key (`tp_...`).
@@ -109,7 +109,7 @@ Check what n8n is sending through TapPass:
 
 ```bash
 # Tail the audit trail
-tappass logs
+tappass audit tail
 
 # Or open the dashboard
 open http://localhost:9620/app

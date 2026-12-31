@@ -5,8 +5,8 @@ TapPass governs both the LLM calls and tool executions in a LangChain agent.
 ## Setup
 
 ```bash
-pip install "tappass>=0.7.0,<0.8" langchain langchain-openai
-tappass quickstart
+pip install "tappass>=0.12.0,<0.13" langchain langchain-openai
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run

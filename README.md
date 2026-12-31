@@ -5,7 +5,7 @@
 
 <p align="center">
   <a href="https://pypi.org/project/tappass/"><img src="https://img.shields.io/pypi/v/tappass?color=blue" alt="PyPI"></a>
-  <a href="https://tappass.ai"><img src="https://img.shields.io/badge/docs-tappass.ai-blueviolet" alt="Docs"></a>
+  <a href="https://docs.tappass.ai"><img src="https://img.shields.io/badge/docs-docs.tappass.ai-blueviolet" alt="Docs"></a>
   <a href="https://github.com/tappass/tappass-examples/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache%202.0-green" alt="License"></a>
 </p>
 
@@ -18,11 +18,15 @@ TapPass sits between your AI agents and the LLM. Every call is scanned for PII, 
 ## Quick start
 
 ```bash
-# Install TapPass
-pip install "tappass>=0.7.0,<0.8"
+# Install TapPass SDK & CLI
+pip install "tappass>=0.12.0,<0.13"
 
-# Start the server + register your first agent
-tappass quickstart
+# Preview a verdict offline with a built-in Template (no account needed)
+tappass try --local --template owasp-agentic-baseline "Use key AKIAIOSFODNN7EXAMPLE"
+
+# Or connect to TapPass Cloud (https://app.tappass.ai) and register your first agent
+tappass login
+tappass agent create my-first-agent
 ```
 
 ## Examples
@@ -87,13 +91,14 @@ TapPass Gateway ── governance pipeline ──> LLM / Tool
 
 ## Requirements
 
-- Python 3.10+
-- `pip install "tappass>=0.7.0,<0.8"`
-- A running TapPass server (`tappass up`)
+- Python 3.11+
+- `pip install "tappass>=0.12.0,<0.13"`
+- A TapPass Cloud workspace ([app.tappass.ai](https://app.tappass.ai), free for up to 3 people) or a self-hosted TapPass server (`tappass up`)
 
 ## Links
 
 - [TapPass website](https://tappass.ai)
+- [Interactive playground](https://tappass.ai/try)
 - [Documentation](https://docs.tappass.ai)
 - [Python SDK on PyPI](https://pypi.org/project/tappass/)
 

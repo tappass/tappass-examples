@@ -5,8 +5,8 @@ TapPass has a native Anthropic Messages API gateway. Point the Anthropic SDK at 
 ## Setup
 
 ```bash
-pip install anthropic "tappass>=0.7.0,<0.8"
-tappass quickstart
+pip install anthropic "tappass>=0.12.0,<0.13"
+tappass login && tappass agent create my-agent  # or `tappass up` for self-hosted
 ```
 
 ## Run

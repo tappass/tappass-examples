@@ -2,7 +2,7 @@
 # Production-ready governance for most workloads.
 # Blocks PII, injection, secrets. Full audit trail.
 #
-# Import: tappass pipelines import standard.yaml
+# Reference profile: standard.yaml
 
 preset: standard
 

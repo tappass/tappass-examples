@@ -39,7 +39,7 @@ TAPPASS_ADMIN_KEY=tp_admin_...
 
 ```bash
 # From host
-docker compose exec tappass tappass logs
+docker compose exec tappass tappass audit tail
 
 # Or open dashboard
 open http://localhost:9620/app
